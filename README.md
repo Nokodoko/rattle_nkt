@@ -1,9 +1,71 @@
-# Rattle
+<!--
+  ██████╗  █████╗ ████████╗████████╗██╗     ███████╗
+  ██╔══██╗██╔══██╗╚══██╔══╝╚══██╔══╝██║     ██╔════╝
+  ██████╔╝███████║   ██║      ██║   ██║     █████╗
+  ██╔══██╗██╔══██║   ██║      ██║   ██║     ██╔══╝
+  ██║  ██║██║  ██║   ██║      ██║   ███████╗███████╗
+  ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝      ╚═╝   ╚══════╝╚══════╝
+-->
 
-Research preview. Not maintained and not accepting contributions.
+<div align="center">
+
+# r.a.t.t.l.e.
+
+### A Rust-like, dependently-typed language, verified down to the bytes
+
+<sub>Research preview. Not maintained.</sub>
+
+<br/>
+
+<p>
+  <img src="https://img.shields.io/badge/status-research_preview-FF6B35?style=for-the-badge" alt="Research preview"/>
+  <img src="https://img.shields.io/badge/maintained-no-critical?style=for-the-badge" alt="Not maintained"/>
+  <img src="https://img.shields.io/badge/security_audit-none-critical?style=for-the-badge" alt="Not security audited"/>
+  <img src="https://img.shields.io/badge/target-x86--64_Linux-00D4FF?style=for-the-badge&logo=linux&logoColor=white" alt="x86-64 Linux"/>
+  <img src="https://img.shields.io/badge/build-Bazel-43A047?style=for-the-badge&logo=bazel&logoColor=white" alt="Bazel"/>
+  <img src="https://img.shields.io/badge/license-Apache_2.0-00FF9F?style=for-the-badge" alt="Apache 2.0"/>
+</p>
+
+<p>
+  <a href="#-overview">Overview</a> |
+  <a href="#-demos">Demos</a> |
+  <a href="#-quickstart">Quick Start</a> |
+  <a href="#-security">Security</a> |
+  <a href="#-open_questions">Open Questions</a> |
+  <a href="#-acknowledgments">Acknowledgments</a>
+</p>
+
+</div>
+
+---
 
 > [!WARNING]
 > Rattle is not security audited, so it should not be used for deployment or verification of untrusted or malicious code.
+
+---
+
+## `> cat /etc/rattle.conf`
+
+```bash
++----------------------------------------------------------------------+
+|                                                                      |
+|  DESCRIPTION="Rust-like, dependently-typed, end-to-end verified"     |
+|  STATUS="research preview, not maintained"                           |
+|  SECURITY_AUDIT="none"                                               |
+|  TARGET="x86-64 Linux, no glibc"                                     |
+|  PROOFS="AnTT (cubical type theory)"                                 |
+|  LICENSE="Apache-2.0"                                                |
+|                                                                      |
+|  # Contracts in the source, proofs checked on build                  |
+|  # Verified backends, from MIR down to the executable's bytes        |
+|  # Not for production: known holes, see `> security`                 |
+|                                                                      |
++----------------------------------------------------------------------+
+```
+
+---
+
+## `> rattle --goals`
 
 Rattle is a Rust-like, dependently-typed language with the following goals:
 
@@ -13,6 +75,10 @@ Rattle is a Rust-like, dependently-typed language with the following goals:
 
 We built Rattle to enable the development of high-performance, general-purpose programs with strong correctness guarantees and a relatively small trusted codebase. Our design of Rattle is intended to scale to large codebases and with increasing model intelligence, where smarter models can assist with mechanizing the proofs for increasingly complex implementations. We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code.
 
+---
+
+## `> ls --artifacts`
+
 This repository contains several major artifacts:
 
 | Folder | Contents |
@@ -21,7 +87,9 @@ This repository contains several major artifacts:
 | [`antt/`](antt/README.md) | AnTT, the dependent type theory and proof assistant in which contracts and proofs are written |
 | [`x86-model/`](x86-model/README.md) | A formal model of x86 processors and Linux processes, in both Lean and AnTT |
 
-## Overview
+---
+
+## `> overview`
 
 Rattle functions are annotated with `requires` and `ensures` contracts, which are expressed in AnTT. For example, this accessor of [a `Vec`](rattle/tests/programs/vec/vec/src/lib.rt) has no bounds check, since each caller proves that the index is in bounds.
 
@@ -39,7 +107,9 @@ Rattle has fully defined formal semantics on its MIR, the compiler's intermediat
 
 The compiler itself is [bootstrapped directly from AnTT](rattle/README.md#bootstrapping). See [the threat model](rattle/docs/THREAT_MODEL.md) for more details.
 
-## Demos
+---
+
+## `> demos`
 
 ### Rattle
 
@@ -50,7 +120,7 @@ The compiler itself is [bootstrapped directly from AnTT](rattle/README.md#bootst
 ### AnTT
 
 - [Nearly all of Lean's Mathlib](antt/mathlib/README.md), as an AnTT library: over 230,000 theorems, translated and checked.
-- [An existing Lean proof of the Generalized Riemann Hypothesis](antt/mathlib/README.md), based on Levent Alpöge's proof with Claude, and translated into 1.4 GB of AnTT proof terms and checked. The same checker that verifies your Rattle programs scales to research mathematics. Note that this proof has not been peer-reviewed yet.
+- [An existing Lean proof of the Generalized Riemann Hypothesis](antt/mathlib/README.md), based on Levent Alpöge's proof, and translated into 1.4 GB of AnTT proof terms and checked. The same checker that verifies your Rattle programs scales to research mathematics. Note that this proof has not been peer-reviewed yet.
 
 ### The formal x86 processor model
 
@@ -58,14 +128,18 @@ The compiler itself is [bootstrapped directly from AnTT](rattle/README.md#bootst
 - [Full user-space applications](x86-model/x86-examples/README.md), such as GCC, Python, Java with its JIT, nginx and Doom run. Even Lean runs on the model, where it checks a proof about the model while running on the model.
 - [A verified compiler for a small expression language in Lean](x86-model/x86-demo/README.md), the counterpart of the Rattle one, shows how to prove programs against the model.
 
-## Getting Started
+---
+
+## `> quickstart`
 
 - To write Rattle programs, [build the compiler](rattle/README.md#building-from-source) and read [the guide](rattle/docs/GUIDE.md).
 - To learn AnTT, read [the primer](antt/docs/primer.md).
 - To work with an AI model, give it [the two skills](skills). They follow the Agent Skills format, so you can copy them into your tool's folder of skills.
 - To run binaries on the x86 processor model, follow [its build instructions](x86-model/README.md#building) and look at [the demo applications](x86-model/x86-examples/README.md).
 
-## Security considerations
+---
+
+## `> security`
 
 [The threat model](rattle/docs/THREAT_MODEL.md) enumerates the trusted base, and lists known holes. [AnTT's README](antt/README.md#trusted-base) describes the proof checker's trusted base.
 
@@ -76,7 +150,9 @@ The compiler itself is [bootstrapped directly from AnTT](rattle/README.md#bootst
 - Rattle makes no guarantees for a program that's built without proofs.
 - The scripts under `tools` and `tests` folders are for trusted input only.
 
-## Open questions
+---
+
+## `> open_questions`
 
 - **Effects**: Contracts can say which system calls a function makes and whether it may panic or fail to terminate, but each statement has its own mechanism. Can we unify these with an effect system in the surface language?
 - **Contract legibility**: How can we make contracts legible to human readers that aren't familiar with AnTT? And how can we design the "pit of success" for adopting formal methods?
@@ -89,7 +165,9 @@ The compiler itself is [bootstrapped directly from AnTT](rattle/README.md#bootst
 - **Incremental adoption**: How can we make it easy to incrementally adopt Rattle within an existing Rust crate graph as well as from other language ecosystems, like JavaScript, the JVM, and .NET?
 - **Toolchain and package management**: Rattle currently assumes a monorepo-like setup driven by Bazel and doesn't provide any package registry.
 
-## Acknowledgments
+---
+
+## `> acknowledgments`
 
 Rattle builds on decades of work from the programming languages community. We owe the most to:
 
@@ -104,7 +182,9 @@ Rattle builds on decades of work from the programming languages community. We ow
 
 See [Rattle's related work](rattle/RELATED_WORK.md), [AnTT's sources](antt/docs/sources.md), and [the notices](NOTICE) for the full lists.
 
-## License
+---
+
+## `> license`
 
 Copyright 2026 Anthropic PBC
 
